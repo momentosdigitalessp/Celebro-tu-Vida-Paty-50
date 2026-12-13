@@ -24,6 +24,8 @@ window.SORPRESA = {
     {foto:'assets/foto-11.jpg', frase:'Momentos que valen un mundo'},
     {foto:'assets/foto-12.jpg', frase:'El regalo de compartir la vida'},
     {foto:'assets/foto-13.jpg', frase:'Más recuerdos que atesorar'},
+    {foto:'assets/foto-14.jpg', frase:'Juntas, en cada recuerdo'},
+    {foto:'assets/foto-15.jpg', frase:'La familia, un regalo de la vida'},
     {foto:'assets/foto-05.jpg', frase:'Hermanas, hoy y siempre'}
   ],
   carta:'Si pudiera pedir un regalo, sería tenerte muchos años más a mi lado para seguir disfrutando de momentos lindos, risas, risotadas, bailes y abrazos, porque tú eres mi regalo de Dios, que no se reemplaza, ya que eres para toda la vida. 🌻',
