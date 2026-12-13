@@ -1,4 +1,3 @@
-
 (()=>{
  const D=window.SORPRESA,$=s=>document.querySelector(s);
  const stage=$('#albumStage'), book=$('#book');
@@ -7,9 +6,7 @@
  const count=$('#albumCount'), tip=$('#albumTip'), nextStep=$('#albumNext');
  const pages=[{kind:'cover',title:'Hermanas',subtitle:'Historias que nos unen',foto:D.fotoFinal},...D.album.map((x,i)=>({kind:'photo',num:i+1,...x})),{kind:'end',title:'Siempre juntas',subtitle:'Con cariño, Sandra',foto:D.fotoFinal}];
  let pos=0, turning=false, dragStart=null, activeAnim=null, serial=0, unlocking=false;
- const clasp=stage.querySelector('.premium-clasp'), zoom=stage.querySelector('.premium-zoom'), petals=stage.querySelector('.premium-petals'), photoDialog=$('#patyPhotoDialog');
- function showPhoto(){if(turning||pages[pos].kind!=='photo')return;$('#patyPhotoFull').src=pages[pos].foto;$('#patyPhotoCaption').textContent=pages[pos].frase;photoDialog.showModal()}
- zoom.onclick=showPhoto;$('#patyPhotoClose').onclick=()=>photoDialog.close();photoDialog.addEventListener('close',()=>startFX());photoDialog.addEventListener('click',e=>{if(e.target===photoDialog)photoDialog.close()});
+ const clasp=stage.querySelector('.premium-clasp'), petals=stage.querySelector('.premium-petals');
  function roseAt(where){const r=document.createElement('span');r.className='premium-rose '+where;r.setAttribute('aria-hidden','true');r.innerHTML=`<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 22Q3 24 2 36Q17 36 23 26M24 23Q38 22 39 10Q26 10 21 20" fill="#61704b" stroke="#b8aa71" stroke-width=".6"/><g stroke="#df777b" stroke-width=".65"><path d="M20 4C34 -1 38 17 31 23C37 35 18 38 12 29C-1 31 -3 12 8 10C6 3 15 1 20 4Z" fill="#8f233a"/><path d="M19 9C27 3 34 13 27 19C36 28 23 33 17 27C5 30 3 16 13 15C10 10 15 7 19 9Z" fill="#ad3045"/><path d="M19 13C28 8 30 22 22 22C15 30 10 18 17 17C13 13 18 10 19 13Z" fill="#bc4051"/><path d="M21 16C26 14 27 22 20 23C15 21 16 16 21 16Z" fill="#742035"/></g></svg>`;return r;}
  function fall(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||$('#effectsBtn').getAttribute('aria-pressed')==='true')return;petals.replaceChildren();for(let i=0;i<5;i++){const p=document.createElement('i');if(i%3===0)p.className='spark';p.style.cssText=`--x:${8+Math.random()*84}%;--delay:${Math.random()*.28}s;--drift:${Math.random()*50-25}px`;petals.append(p);setTimeout(()=>p.remove(),2100)}}
  function requestTurn(dir){if(turning||unlocking)return;if(pos===0&&dir===1&&!clasp.hidden){unlocking=true;clasp.classList.add('unlocking');setTimeout(()=>{clasp.hidden=true;clasp.classList.remove('unlocking');unlocking=false;turn(dir)},450)}else turn(dir)}
@@ -45,7 +42,7 @@
    next.disabled = turning || pos===pages.length-1;
    nextStep.disabled = pos===0;
    tip.textContent = pos===0 ? 'Toca la portada o desliza para abrir el libro.' : (pos===pages.length-1 ? 'Un recuerdo para toda la vida.' : 'Desliza la hoja o usa las flechas para seguir recorriendo el álbum.');
-   book.classList.toggle('closed', pos===0 || pos===pages.length-1);clasp.hidden=pos!==0||turning;zoom.hidden=turning||pages[pos].kind!=='photo';if(pos===0)tip.textContent='Toca el broche dorado para abrir nuestros recuerdos.';else if(pages[pos].kind==='photo')tip.textContent='Desliza para pasar la hoja · Toca la foto para ampliarla.';
+   book.classList.toggle('closed', pos===0 || pos===pages.length-1);clasp.hidden=pos!==0||turning;if(pos===0)tip.textContent='Toca el broche dorado para abrir nuestros recuerdos.';else if(pages[pos].kind==='photo')tip.textContent='Desliza o toca para pasar la hoja.';
  }
  function render(){
    fill(base,pages[pos]);
@@ -111,11 +108,10 @@
    curlRAF=requestAnimationFrame(frame);
  }
  prev.onclick=()=>requestTurn(-1); next.onclick=()=>requestTurn(1);
- book.addEventListener('pointerdown',e=>{if(turning||e.button!==0)return;dragStart={x:e.clientX,y:e.clientY,photo:!!e.target.closest(".album-image-frame")};book.setPointerCapture?.(e.pointerId)});
- book.addEventListener('pointerup',e=>{if(!dragStart)return;const dx=e.clientX-dragStart.x,dy=e.clientY-dragStart.y,photo=dragStart.photo;dragStart=null;if(Math.abs(dx)>25&&Math.abs(dx)>Math.abs(dy))requestTurn(dx<0?1:-1);else if(Math.abs(dx)<15&&Math.abs(dy)<15){if(photo&&pages[pos].kind==='photo'){showPhoto();return}const r=book.getBoundingClientRect();requestTurn(pos===0||e.clientX>r.left+r.width*.38?1:-1)}});
+ book.addEventListener('pointerdown',e=>{if(turning||e.button!==0)return;dragStart={x:e.clientX,y:e.clientY};book.setPointerCapture?.(e.pointerId)});
+ book.addEventListener('pointerup',e=>{if(!dragStart)return;const dx=e.clientX-dragStart.x,dy=e.clientY-dragStart.y;dragStart=null;if(Math.abs(dx)>25&&Math.abs(dx)>Math.abs(dy))requestTurn(dx<0?1:-1);else if(Math.abs(dx)<15&&Math.abs(dy)<15){const r=book.getBoundingClientRect();requestTurn(pos===0||e.clientX>r.left+r.width*.38?1:-1)}});
  book.addEventListener('pointercancel',()=>dragStart=null);
  window.enterAlbum=()=>{sync();window.fitScreen?.()};
  window.resetAlbum=()=>{++serial;clearCurl();activeAnim?.cancel();activeAnim=null;pos=0;turning=false;dragStart=null;book.classList.remove('turning');render()};
  render();
 })();
-
