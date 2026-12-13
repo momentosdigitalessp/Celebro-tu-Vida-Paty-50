@@ -19,7 +19,7 @@
  function albumImage(obj,alt){
    const frame=document.createElement('div');frame.className='album-image-frame';
    const img=document.createElement('img');img.src=obj.foto.replace('.jpg','-album.jpg');img.alt=alt;img.decoding='async';
-   if(obj.kind==='photo' && obj.num===2){frame.classList.add('wide-photo');frame.style.setProperty('--photo-bg',`url("${obj.foto.replace('.jpg','-album.jpg')}")`);}
+   if(obj.kind==='photo' && (obj.num===2 || obj.wide)){frame.classList.add('wide-photo');frame.style.setProperty('--photo-bg',`url("${obj.foto.replace('.jpg','-album.jpg')}")`);}
    frame.append(img);return frame;
  }
  function pageEl(obj){
