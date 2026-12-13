@@ -15,7 +15,7 @@ window.SORPRESA = {
   amigas: [
     {nombre:"Zulema", parentesco:"Mamá", foto:"assets/zulema.jpg", video:"assets/zulema.mp4", mensaje:""},
     {nombre:"Michael y Matheo", parentesco:"Hijos", foto:"assets/michael-matheo.jpg", video:"assets/michael-matheo.mp4", mensaje:""},
-    {nombre:'Sandra Chiluiza', foto:'assets/foto-06.jpg', video:'', mensaje:'Paty, feliz cumpleaños, hermanita. Que estos 50 años sean el comienzo de una etapa llena de salud, alegría y bendiciones. Gracias por cada momento compartido. Te quiero muchísimo.'}
+    {nombre:'Sandra Chiluiza', parentesco:'Hermana', foto:'assets/foto-06.jpg', video:'', mensaje:'Paty, feliz cumpleaños, hermanita. Que estos 50 años sean el comienzo de una etapa llena de salud, alegría y bendiciones. Gracias por cada momento compartido. Te quiero muchísimo.'}
   ],
   album: [
     {foto:'assets/foto-06.jpg', frase:'Qué bonito es tenerte como hermana'},
@@ -37,3 +37,16 @@ window.SORPRESA = {
   compartir:'✨ 🌹 🎂 ✨'
 };
 
+
+// Activar el tercer video solo cuando el MP4 esté publicado; conservar la dedicatoria si falta.
+(() => {
+  const saludo = window.SORPRESA.amigas.find(a => a.nombre === 'Sandra Chiluiza');
+  const ruta = 'assets/sandra.mp4';
+  if (!saludo) return;
+  fetch(ruta, { method: 'HEAD', cache: 'no-store' }).then(r => {
+    if (!r.ok || !/^(video\/mp4|application\/octet-stream)(;|$)/i.test(r.headers.get('content-type') || '')) return;
+    saludo.video = ruta;
+    saludo.mensaje = '';
+    if (typeof window.updateSeen === 'function') window.updateSeen();
+  }).catch(() => {});
+})();
