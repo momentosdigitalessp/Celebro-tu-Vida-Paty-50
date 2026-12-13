@@ -1,0 +1,10 @@
+CELEBRO TU VIDA — PATY 50 · V20 FINAL
+
+PRUEBA LOCAL: extrae todo el ZIP en una carpeta, abre la carpeta en VS Code y ejecuta index.html con Live Server.
+
+PUBLICACIÓN: crear repositorio Celebro-tu-Vida-Paty-50 en momentosdigitalessp, subir el contenido de este ZIP en la raíz, y activar Settings > Pages > Deploy from a branch > main / (root).
+
+URL prevista (no activa hasta publicar): https://momentosdigitalessp.github.io/Celebro-tu-Vida-Paty-50/
+Portada WhatsApp: https://momentosdigitalessp.github.io/Celebro-tu-Vida-Paty-50/assets/portada-whatsapp.jpg
+
+Los metadatos Open Graph ya están configurados en index.html. Comprueba el enlace y su vista previa de WhatsApp tras publicar.
