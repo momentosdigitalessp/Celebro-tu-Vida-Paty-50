@@ -4,7 +4,7 @@
  const base=$('#bookBase'), leaf=$('#bookPage'), front=$('#leafFront'), back=$('#leafBack');
  const prev=$('#prevPhoto'), next=$('#nextPhoto');
  const count=$('#albumCount'), tip=$('#albumTip'), nextStep=$('#albumNext');
- const pages=[{kind:'cover',title:'Hermanas',subtitle:'Historias que nos unen',foto:D.fotoFinal},...D.album.map((x,i)=>({kind:'photo',num:i+1,...x})),{kind:'end',title:'Siempre juntas',subtitle:'Con cariño, Sandra',foto:D.fotoFinal}];
+ const pages=[{kind:'cover',title:'Hermanas',subtitle:'Historias que nos unen',foto:D.fotoPortada},...D.album.map((x,i)=>({kind:'photo',num:i+1,...x})),{kind:'end',title:'Siempre juntas',subtitle:'Con cariño, Sandra'}];
  let pos=0, turning=false, dragStart=null, activeAnim=null, serial=0, unlocking=false;
  const clasp=stage.querySelector('.premium-clasp'), petals=stage.querySelector('.premium-petals');
  function roseAt(where){const r=document.createElement('span');r.className='premium-rose '+where;r.setAttribute('aria-hidden','true');r.innerHTML=`<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 22Q3 24 2 36Q17 36 23 26M24 23Q38 22 39 10Q26 10 21 20" fill="#61704b" stroke="#b8aa71" stroke-width=".6"/><g stroke="#df777b" stroke-width=".65"><path d="M20 4C34 -1 38 17 31 23C37 35 18 38 12 29C-1 31 -3 12 8 10C6 3 15 1 20 4Z" fill="#8f233a"/><path d="M19 9C27 3 34 13 27 19C36 28 23 33 17 27C5 30 3 16 13 15C10 10 15 7 19 9Z" fill="#ad3045"/><path d="M19 13C28 8 30 22 22 22C15 30 10 18 17 17C13 13 18 10 19 13Z" fill="#bc4051"/><path d="M21 16C26 14 27 22 20 23C15 21 16 16 21 16Z" fill="#742035"/></g></svg>`;return r;}
@@ -15,7 +15,7 @@
  book.addEventListener('pointerleave',()=>{const f=base.querySelector('.album-image-frame');f?.style.setProperty('--px','0deg');f?.style.setProperty('--py','0deg')});
  function albumImage(obj,alt){
    const frame=document.createElement('div');frame.className='album-image-frame';
-   const img=document.createElement('img');img.src=obj.foto.replace('.jpg','-album.jpg');img.alt=alt;img.decoding='async';
+   const img=document.createElement('img');img.src=obj.kind==='cover'?obj.foto:obj.foto.replace('.jpg','-album.jpg');img.alt=alt;img.decoding='async';
    if(obj.kind==='photo' && (obj.num===2 || obj.wide)){frame.classList.add('wide-photo');frame.style.setProperty('--photo-bg',`url("${obj.foto.replace('.jpg','-album.jpg')}")`);}
    frame.append(img);return frame;
  }
@@ -25,9 +25,9 @@
    if(obj.kind==='cover' || obj.kind==='end'){
       const star=document.createElement('span'); star.className='book-ornament'; star.textContent=obj.kind==='cover'?'✧ CELEBRO TU VIDA ✧':'✧ PARA TODA LA VIDA ✧';
       const title=document.createElement('strong'); title.textContent=obj.title;
-      const img=albumImage(obj,obj.title);
+      const img=obj.kind==='end'?document.createElement('div'):albumImage(obj,obj.title);if(obj.kind==='end'){img.className='album-image-frame v35-end-emblem';img.innerHTML='<span aria-hidden="true">♡</span><small>50 años de vida</small><em>Un amor de hermanas</em>'}
       const sub=document.createElement('i'); sub.textContent=obj.subtitle;
-      wrap.append(star,title,img,sub,roseAt('tl'),roseAt('br'));if(obj.kind==='cover'){const age=document.createElement('span');age.className='premium-age';age.innerHTML='50<small>AÑOS</small>';img.append(age)}else{wrap.classList.add('premium-end');sub.textContent='Unidas por el corazón · Sandra';}
+      wrap.append(star,title,img,sub,roseAt('tl'),roseAt('br'));if(obj.kind==='end'){wrap.classList.add('premium-end');sub.textContent='Unidas por el corazón · Sandra';}
    } else {
       const img=albumImage(obj,obj.frase);
       const cap=document.createElement('span'); cap.className='paper-caption'; cap.textContent=obj.frase;const folio=document.createElement('span');folio.className='folio';folio.textContent=String(obj.num).padStart(2,'0');cap.append(folio);
