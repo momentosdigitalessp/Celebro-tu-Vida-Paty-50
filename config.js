@@ -15,7 +15,7 @@ window.SORPRESA = {
   amigas: [
     {nombre:"Zulema", parentesco:"Mamá", foto:"assets/zulema.jpg", video:"assets/zulema.mp4", mensaje:""},
     {nombre:"Michael y Matheo", parentesco:"Hijos", foto:"assets/michael-matheo.jpg", video:"assets/michael-matheo.mp4", mensaje:""},
-    {nombre:'Sandra Chiluiza', parentesco:'Hermana', foto:'assets/foto-06.jpg', video:'', mensaje:'Paty, feliz cumpleaños, hermanita. Que estos 50 años sean el comienzo de una etapa llena de salud, alegría y bendiciones. Gracias por cada momento compartido. Te quiero muchísimo.'}
+    {nombre:'Sandra Chiluiza', parentesco:'Hermana', foto:'assets/sandra.jpg', video:'', mensaje:'Paty, feliz cumpleaños, hermanita. Que estos 50 años sean el comienzo de una etapa llena de salud, alegría y bendiciones. Gracias por cada momento compartido. Te quiero muchísimo.'}
   ],
   album: [
     {foto:'assets/foto-06.jpg', frase:'Qué bonito es tenerte como hermana'},
