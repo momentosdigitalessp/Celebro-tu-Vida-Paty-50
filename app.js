@@ -40,22 +40,3 @@ function party(n=70,b=9){if(effectsOff)return;n=Math.min(n,45);b=Math.min(b,7);f
 resizeFX();resetFX();startFX();addEventListener('resize',()=>{resizeFX();resetFX();startFX()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=0;startFX()}});addEventListener('pageshow',()=>{resizeFX();resetFX();last=0;startFX()});dialog.addEventListener('close',startFX);$('#effectsBtn').setAttribute('aria-pressed',String(effectsOff));$('#effectsBtn').onclick=()=>{effectsOff=!effectsOff;$('#effectsBtn').setAttribute('aria-pressed',String(effectsOff));$('#effectsBtn').setAttribute('aria-label',effectsOff?'Activar animaciones':'Pausar animaciones');$('#effectsBtn').title=effectsOff?'Activar animaciones':'Pausar animaciones';if(effectsOff){cancelAnimationFrame(raf);raf=0;ctx.clearRect(0,0,W,H)}else{resetFX();last=0;startFX()}};
 // Fit all content to the viewport without scrolling.
 (()=>{const frame=document.querySelector('.pages');let pending=0;function fit(){pending=0;const active=frame.querySelector('.page.active');if(!active)return;const v=String(Math.min(1,Math.max(.1,(frame.clientHeight-5)/Math.max(1,active.offsetHeight))));if(active.style.getPropertyValue('--fit')!==v)active.style.setProperty('--fit',v)}window.fitScreen=()=>{if(!pending)pending=requestAnimationFrame(fit)};const ro=new ResizeObserver(window.fitScreen);ro.observe(frame);document.querySelectorAll('.page').forEach(e=>ro.observe(e));window.addEventListener('resize',window.fitScreen);window.visualViewport?.addEventListener('resize',window.fitScreen);window.fitScreen()})();
-
-
-// V39: Frida se incorpora solo al comprobar que los dos recursos están publicados.
-(() => {
-  const saludo = {nombre:'Frida',parentesco:'Sobrina',foto:'assets/saludo-04.jpg',video:'assets/saludo-04.mp4',mensaje:''};
-  const disponible = async (ruta, tipo) => {
-    const r = await fetch(ruta, {method:'HEAD', cache:'no-store'});
-    return r.ok && tipo.test(r.headers.get('content-type') || '');
-  };
-  Promise.all([disponible(saludo.foto,/^(image\/jpeg|application\/octet-stream)(;|$)/i), disponible(saludo.video,/^(video\/mp4|application\/octet-stream)(;|$)/i)]).then(([foto,video]) => {
-    if (!foto || !video || D.amigas.some(a => a.nombre === saludo.nombre)) return;
-    const i = D.amigas.length;
-    D.amigas.push(saludo);
-    $('#seenTrack').append(document.createElement('i'));
-    addGreeting(saludo,i);
-    updateSeen();
-    window.fitScreen?.();
-  }).catch(() => {});
-})();
